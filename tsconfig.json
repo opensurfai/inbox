@@ -1,10 +1,25 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "../../bin/tsc/lib/email",
     "types": ["@types/bun", "@cloudflare/workers-types", "./src/env.d.ts"],
-    "tsBuildInfoFile": "../../bin/tsc/lib/email/tsconfig.tsbuildinfo"
+    "allowJs": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "preserve",
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2022",
+    "verbatimModuleSyntax": true,
+    "outDir": "./bin"
   },
   "include": ["src/**/*.ts"]
 }

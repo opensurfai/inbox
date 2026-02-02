@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../../bin/tsc/lib/email",
+    "types": ["@types/bun", "@cloudflare/workers-types", "./src/env.d.ts"],
+    "tsBuildInfoFile": "../../bin/tsc/lib/email/tsconfig.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"]
+}

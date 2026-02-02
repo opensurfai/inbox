@@ -1,0 +1,28 @@
+{
+  "name": "@opensurf/inbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "bun build ./src/worker.ts --outdir ./bin --format=esm --external=cloudflare:workers",
+    "build:watch": "bun build ./src/worker.ts --outdir ./bin --format=esm --external=cloudflare:workers --watch",
+    "check": "tsc --build ./tsconfig.json --force",
+    "deploy": "bun run build && bun alchemy deploy ./src/alchemy.ts --stage prod",
+    "dev": "bun alchemy dev ./src/alchemy.ts",
+    "fmt": "oxfmt --config ./dev/oxfmt.json",
+    "lint": "oxlint --config ./dev/oxlint.json --fix",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260131.0",
+    "@types/bun": "^1.3.8",
+    "alchemy": "^0.83.1",
+    "bun": "^1.3.8",
+    "oxfmt": "^0.27.0",
+    "oxlint": "^1.42.0"
+  }
+}
